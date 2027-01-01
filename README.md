@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://quanghuyute.github.io/"><img src="./assets/hologram.webp" width="100%" alt="Bui Quang Huy as a golden voxel hologram among floating screens — click for the interactive version" /></a>
-  <br /><sub><a href="https://quanghuyute.github.io/">▶ open the interactive version — hover the hologram and the screens</a></sub></div>
+</div>
 
 <p align="center"><a href="https://www.linkedin.com/in/quang-huy-9814b1388/"><img src="https://img.shields.io/badge/LinkedIn-Quang_Huy-00E5FF?style=for-the-badge&logo=linkedin&logoColor=07070D&labelColor=07070D" alt="LinkedIn" /></a> <a href="mailto:huygialai2005@gmail.com"><img src="https://img.shields.io/badge/Email-Let's_talk-FF2E88?style=for-the-badge&logo=gmail&logoColor=white&labelColor=07070D" alt="Email" /></a> <a href="https://www.facebook.com/WangHuy70s"><img src="https://img.shields.io/badge/Facebook-WangHuy70s-FFE600?style=for-the-badge&logo=facebook&logoColor=07070D&labelColor=07070D" alt="Facebook" /></a> <img src="https://komarev.com/ghpvc/?username=QuangHuyUte&style=for-the-badge&color=8B5CF6&label=VIEWS" alt="Profile views" /></p>
 
