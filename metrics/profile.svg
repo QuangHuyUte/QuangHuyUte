@@ -10,7 +10,7 @@
   <rect width="960" height="250" fill="url(#dotC)" mask="url(#m)" opacity=".45"/>
   <text x="36" y="62" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="34" fill="#F6F7FB">LIVE STATS</text>
   <text x="924" y="48" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="13" letter-spacing="2" fill="#A9B0C6">UPDATED JAN 01, 2027</text>
-  <text x="924" y="68" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#A9B0C6">latest push: QuangHuyUte.github.io</text>
+  <text x="924" y="68" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#A9B0C6">latest push: QuangHuyUte</text>
   <polygon points="52,103 242,103 234,203 44,203" fill="#00E5FF"/>
     <polygon points="44,96 234,96 226,196 36,196" fill="#12121F" stroke="#F6F7FB" stroke-width="3" stroke-linejoin="round"/>
     <text x="62" y="152" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="44" fill="#F6F7FB">17</text>
