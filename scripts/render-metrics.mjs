@@ -96,64 +96,44 @@ const generated = new Intl.DateTimeFormat("en", {
   timeZone: "UTC",
 }).format(new Date());
 
-let bars = "";
-let barX = 42;
-for (const [language, bytes] of topLanguages) {
-  const width = Math.max(4, Math.round((bytes / languageBytes) * 876));
-  const color = languageColors[language] || "#8B9EB0";
-  bars += `<rect x="${barX}" y="181" width="${width}" height="10" rx="5" fill="${color}"/>`;
-  barX += width;
-}
-
-const legend = topLanguages
-  .map(([language, bytes], index) => {
-    const x = 42 + index * 176;
-    const percent = Math.round((bytes / languageBytes) * 100);
-    const color = languageColors[language] || "#8B9EB0";
-    return `<circle cx="${x}" cy="218" r="5" fill="${color}"/><text x="${x + 11}" y="222" fill="#AFC3D6" font-size="12">${xml(label(language, 15))} ${percent}%</text>`;
+const INK = "#07070D", PANEL = "#12121F", WHITE = "#F6F7FB", MUTED = "#A9B0C6";
+const DISPLAY = "Impact, 'Arial Black', 'Segoe UI Black', sans-serif";
+const BODY = "'Segoe UI', Helvetica, Arial, sans-serif";
+const stats = [
+  [owned.length, "REPOSITORIES", "#00E5FF"],
+  [compact(totals.stars), "STARS", "#FFE600"],
+  [compact(profile.followers), "FOLLOWERS", "#FF2E88"],
+  [recentlyActive, "ACTIVE · 90 DAYS", "#8B5CF6"],
+];
+const cards = stats
+  .map(([value, name, color], index) => {
+    const x = 36 + index * 222;
+    return `<polygon points="${x + 16},${96 + 7} ${x + 206},${96 + 7} ${x + 198},${196 + 7} ${x + 8},${196 + 7}" fill="${color}"/>
+    <polygon points="${x + 8},96 ${x + 198},96 ${x + 190},196 ${x},196" fill="${PANEL}" stroke="${WHITE}" stroke-width="3" stroke-linejoin="round"/>
+    <text x="${x + 26}" y="152" font-family="${DISPLAY}" font-size="44" fill="${WHITE}">${xml(value)}</text>
+    <text x="${x + 26}" y="178" font-family="${DISPLAY}" font-size="13" letter-spacing="2" fill="${color}">${name}</text>`;
   })
   .join("");
 
-const svg = `<svg width="960" height="300" viewBox="0 0 960 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
-  <title id="title">${xml(username)}'s live GitHub metrics</title>
-  <desc id="desc">${owned.length} repositories, ${totals.stars} stars, ${totals.forks} forks and ${profile.followers} followers. Updated ${xml(generated)}.</desc>
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="250" viewBox="0 0 960 250" role="img" aria-labelledby="title desc">
+  <title id="title">${xml(username)}'s live GitHub stats</title>
+  <desc id="desc">${owned.length} repositories, ${totals.stars} stars and ${profile.followers} followers. Updated ${xml(generated)}.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="960" y2="300"><stop stop-color="#050B17"/><stop offset=".55" stop-color="#09182C"/><stop offset="1" stop-color="#112746"/></linearGradient>
-    <linearGradient id="line" x1="42" y1="0" x2="918" y2="0"><stop stop-color="#22D3EE"/><stop offset=".55" stop-color="#60A5FA"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
-    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="skewX(-16)"><path d="M28 0H0V28" stroke="#8BD5FF" stroke-opacity=".055"/></pattern>
-    <filter id="shadow" x="-30%" y="-40%" width="160%" height="190%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#020610" flood-opacity=".68"/></filter>
+    <pattern id="dotC" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.9" fill="#00E5FF"/></pattern>
+    <radialGradient id="fade" cx="1" cy="0" r="1"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="m"><rect width="100%" height="100%" fill="url(#fade)"/></mask>
   </defs>
-  <rect x="1" y="1" width="958" height="298" rx="20" fill="url(#bg)" stroke="#28435F" stroke-width="2"/>
-  <path d="M0 184L960 92V300H0Z" fill="url(#grid)"/>
-  <path d="M726 7L959 7V101L838 127L726 86Z" fill="#23496B" fill-opacity=".24"/>
-  <g font-family="Segoe UI, Inter, Arial, sans-serif">
-    <text x="42" y="42" fill="#F8FAFC" font-size="20" font-weight="700">LIVE GITHUB SNAPSHOT</text>
-    <text x="918" y="42" fill="#8299AF" text-anchor="end" font-size="12">UPDATED ${xml(generated.toUpperCase())}</text>
-    <rect x="42" y="57" width="876" height="2" rx="1" fill="url(#line)"/>
-
-    <g filter="url(#shadow)">
-      <rect x="32" y="72" width="156" height="69" rx="13" fill="#0D2037" stroke="#234B69"/>
-      <rect x="205" y="72" width="156" height="69" rx="13" fill="#0D2037" stroke="#234B69"/>
-      <rect x="378" y="72" width="156" height="69" rx="13" fill="#0D2037" stroke="#234B69"/>
-      <rect x="551" y="72" width="156" height="69" rx="13" fill="#0D2037" stroke="#234B69"/>
-      <rect x="724" y="72" width="204" height="69" rx="13" fill="#0D2037" stroke="#234B69"/>
-    </g>
-    <text x="48" y="105" fill="#22D3EE" font-size="28" font-weight="750">${owned.length}</text><text x="48" y="128" fill="#9FB5C9" font-size="11">REPOSITORIES</text>
-    <text x="221" y="105" fill="#FACC15" font-size="28" font-weight="750">${compact(totals.stars)}</text><text x="221" y="128" fill="#9FB5C9" font-size="11">STARS EARNED</text>
-    <text x="394" y="105" fill="#A78BFA" font-size="28" font-weight="750">${compact(totals.forks)}</text><text x="394" y="128" fill="#9FB5C9" font-size="11">FORKS</text>
-    <text x="567" y="105" fill="#34D399" font-size="28" font-weight="750">${compact(profile.followers)}</text><text x="567" y="128" fill="#9FB5C9" font-size="11">FOLLOWERS</text>
-    <text x="740" y="105" fill="#60A5FA" font-size="28" font-weight="750">${recentlyActive}</text><text x="740" y="128" fill="#9FB5C9" font-size="11">ACTIVE · 90 DAYS</text>
-
-    <text x="42" y="162" fill="#DCE9F5" font-size="13">Latest: ${xml(label(latest?.name || "—", 42))}</text>
-    ${bars}
-    ${legend}
-    <path d="M42 250H918" stroke="url(#line)" stroke-opacity=".35"/>
-    <circle cx="58" cy="272" r="4" fill="#42E8E0"><animate attributeName="cx" values="58;350;636;902" dur="7s" repeatCount="indefinite"/></circle>
-    <text x="42" y="277" fill="#718AA0" font-size="10" letter-spacing="1">API → NORMALIZE → AGGREGATE → SVG</text>
-    <text x="918" y="277" fill="#718AA0" text-anchor="end" font-size="10">rendered with JavaScript + GitHub Actions</text>
-  </g>
+  <rect width="960" height="250" rx="18" fill="${INK}"/>
+  <rect width="960" height="250" fill="url(#dotC)" mask="url(#m)" opacity=".45"/>
+  <text x="32" y="62" font-family="${DISPLAY}" font-size="36" fill="#00E5FF" opacity=".9">LIVE STATS</text>
+  <text x="40" y="62" font-family="${DISPLAY}" font-size="36" fill="#FF2E88" opacity=".9">LIVE STATS</text>
+  <text x="36" y="62" font-family="${DISPLAY}" font-size="36" fill="${WHITE}" stroke="${INK}" stroke-width="1.5" paint-order="stroke">LIVE STATS</text>
+  <text x="924" y="48" text-anchor="end" font-family="${DISPLAY}" font-size="13" letter-spacing="2" fill="${MUTED}">UPDATED ${xml(generated.toUpperCase())}</text>
+  <text x="924" y="68" text-anchor="end" font-family="${BODY}" font-size="12" fill="${MUTED}">latest push: ${xml(label(latest?.name || "—", 40))}</text>
+  ${cards}
+  <rect x="0" y="0" width="960" height="3" fill="#00E5FF" opacity=".25"><animate attributeName="y" values="0;250" dur="5s" repeatCount="indefinite"/></rect>
+  <text x="36" y="232" font-family="${BODY}" font-size="11" fill="#6F7690">rendered daily from the GitHub API with GitHub Actions</text>
 </svg>`;
-
 await mkdir("metrics", { recursive: true });
 await writeFile("metrics/profile.svg", `${svg}\n`, "utf8");
 console.log(`Rendered metrics/profile.svg for ${username}`);
