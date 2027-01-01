@@ -27,7 +27,7 @@
 
 <img src="./assets/research.svg" width="100%" alt="Research in progress: chromosome analysis and medical VQA on chest X-rays" />
 
-<img src="./assets/toolkit.svg" width="100%" alt="Toolkit: MCP, tool calling, JSON Schema, document OCR, QLoRA, Claude API, PyTorch, Hugging Face, Python, FastAPI, MongoDB, PostgreSQL, Git" />
+<img src="./assets/toolkit.svg" width="100%" alt="Skills. Languages: Python, SQL, Java, C++. ML and DL: PyTorch, Hugging Face, scikit-learn, OpenCV, NumPy, pandas. LLM and agents: Claude API, MCP servers, PEFT (QLoRA), JSON Schema. Backend and data: FastAPI, PostgreSQL, MongoDB. DevOps and CI/CD: Docker, GitHub Actions, Git, Linux, Jupyter" />
 
 <img src="./assets/journey.svg" width="100%" alt="Journey 2023–2027 and certifications: CCAR-F, AWS Academy Cloud Foundations, Scrum, IELTS 6.5" />
 
