@@ -97,7 +97,7 @@ const generated = new Intl.DateTimeFormat("en", {
 }).format(new Date());
 
 const INK = "#07070D", PANEL = "#12121F", WHITE = "#F6F7FB", MUTED = "#A9B0C6";
-const DISPLAY = "Impact, 'Arial Black', 'Segoe UI Black', sans-serif";
+const DISPLAY = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif";
 const BODY = "'Segoe UI', Helvetica, Arial, sans-serif";
 const stats = [
   [owned.length, "REPOSITORIES", "#00E5FF"],
@@ -110,8 +110,8 @@ const cards = stats
     const x = 36 + index * 222;
     return `<polygon points="${x + 16},${96 + 7} ${x + 206},${96 + 7} ${x + 198},${196 + 7} ${x + 8},${196 + 7}" fill="${color}"/>
     <polygon points="${x + 8},96 ${x + 198},96 ${x + 190},196 ${x},196" fill="${PANEL}" stroke="${WHITE}" stroke-width="3" stroke-linejoin="round"/>
-    <text x="${x + 26}" y="152" font-family="${DISPLAY}" font-size="44" fill="${WHITE}">${xml(value)}</text>
-    <text x="${x + 26}" y="178" font-family="${DISPLAY}" font-size="13" letter-spacing="2" fill="${color}">${name}</text>`;
+    <text x="${x + 26}" y="152" font-family="${DISPLAY}" font-weight="700" font-size="44" fill="${WHITE}">${xml(value)}</text>
+    <text x="${x + 26}" y="178" font-family="${DISPLAY}" font-weight="700" font-size="13" letter-spacing="2" fill="${color}">${name}</text>`;
   })
   .join("");
 
@@ -125,10 +125,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="250" vi
   </defs>
   <rect width="960" height="250" rx="18" fill="${INK}"/>
   <rect width="960" height="250" fill="url(#dotC)" mask="url(#m)" opacity=".45"/>
-  <text x="32" y="62" font-family="${DISPLAY}" font-size="36" fill="#00E5FF" opacity=".9">LIVE STATS</text>
-  <text x="40" y="62" font-family="${DISPLAY}" font-size="36" fill="#FF2E88" opacity=".9">LIVE STATS</text>
-  <text x="36" y="62" font-family="${DISPLAY}" font-size="36" fill="${WHITE}" stroke="${INK}" stroke-width="1.5" paint-order="stroke">LIVE STATS</text>
-  <text x="924" y="48" text-anchor="end" font-family="${DISPLAY}" font-size="13" letter-spacing="2" fill="${MUTED}">UPDATED ${xml(generated.toUpperCase())}</text>
+  <text x="36" y="62" font-family="${DISPLAY}" font-weight="800" font-size="34" fill="${WHITE}">LIVE STATS</text>
+  <text x="924" y="48" text-anchor="end" font-family="${DISPLAY}" font-weight="700" font-size="13" letter-spacing="2" fill="${MUTED}">UPDATED ${xml(generated.toUpperCase())}</text>
   <text x="924" y="68" text-anchor="end" font-family="${BODY}" font-size="12" fill="${MUTED}">latest push: ${xml(label(latest?.name || "—", 40))}</text>
   ${cards}
   <rect x="0" y="0" width="960" height="3" fill="#00E5FF" opacity=".25"><animate attributeName="y" values="0;250" dur="5s" repeatCount="indefinite"/></rect>
