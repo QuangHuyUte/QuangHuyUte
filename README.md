@@ -6,7 +6,7 @@
 
 <br />
 
-<img src="./assets/now.svg" width="100%" alt="Now: AI Engineer Intern at AITC — document AI agent, MCP servers, Company Brain" />
+<img src="./assets/now.svg" width="100%" alt="Now: AI Engineer — document AI agent, MCP servers, Company Brain" />
 
 ## Selected work
 
