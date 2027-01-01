@@ -12,12 +12,12 @@
 
 <table>
   <tr>
-    <td width="50%"><a href="https://github.com/QuangHuyUte/An-Acoustic-Text-Fusion-Approach-for-Predicting-Categorical-and-Dimensional-Speech-Emotions"><img src="./assets/project-ser.svg" width="100%" alt="Speech Emotion Recognition — 74.0% WA, 0.661 mean CCC on IEMOCAP" /></a></td>
-    <td width="50%"><a href="https://github.com/QuangHuyUte/PHQ_9_Based_Depression_Intake_Clinical_Copilot"><img src="./assets/project-phq9.svg" width="100%" alt="PHQ-9 Clinical Copilot — 3 QLoRA adapters, evidence retrieval, deterministic validation" /></a></td>
+    <td width="50%"><a href="https://github.com/QuangHuyUte/An-Acoustic-Text-Fusion-Approach-for-Predicting-Categorical-and-Dimensional-Speech-Emotions"><img src="./assets/project-ser.webp" width="100%" alt="Speech emotion recognition: voice and words are fused to predict emotion categories and valence, arousal and dominance" /></a></td>
+    <td width="50%"><a href="https://github.com/QuangHuyUte/PHQ_9_Based_Depression_Intake_Clinical_Copilot"><img src="./assets/project-phq9.webp" width="100%" alt="PHQ-9 intake copilot: LLM adapters and retrieval draft a structured record that rule checks validate; not a diagnostic tool" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://github.com/QuangHuyUte/NCKH_BM3"><img src="./assets/project-bm3.svg" width="100%" alt="BM3Fusion multimodal recommendation — Recall@50 0.0935, NDCG@20 0.0253" /></a></td>
-    <td width="50%"><a href="https://github.com/QuangHuyUte/physical_questions_qwen"><img src="./assets/project-physics.svg" width="100%" alt="Physics QA with Qwen2.5 and QLoRA" /></a></td>
+    <td width="50%"><a href="https://github.com/QuangHuyUte/NCKH_BM3"><img src="./assets/project-bm3.webp" width="100%" alt="BM3Fusion recommender: item images, descriptions and the user graph are fused into one representation for ranking" /></a></td>
+    <td width="50%"><a href="https://github.com/QuangHuyUte/physical_questions_qwen"><img src="./assets/project-physics.webp" width="100%" alt="Physics QA with Qwen: a router sends reasoning to a fine-tuned LLM and calculations to deterministic solvers" /></a></td>
   </tr>
 </table>
 
